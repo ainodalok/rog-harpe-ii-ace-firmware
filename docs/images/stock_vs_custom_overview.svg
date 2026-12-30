@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <defs>
+    <style>
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="960" height="460" rx="12" fill="#0d1117"/>
+  <rect x="0.75" y="0.75" width="958.5" height="458.5" rx="12" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="33" class="font-sans" font-size="20" font-weight="700" fill="#e6edf3">Stock V08.00.17 vs. Custom Firmware</text>
+  <text x="28" y="55" class="font-sans" font-size="13" fill="#8b949e">Firmware click timing, Bluetooth pacing, wake behavior, and standby drain</text>
+
+  <!-- Legend -->
+  <rect x="652" y="43" width="12" height="12" rx="3" fill="#f85149"/>
+  <text x="670" y="53" class="font-sans" font-size="12" font-weight="600" fill="#e6edf3">Stock V08.00.17</text>
+  <rect x="794" y="43" width="12" height="12" rx="3" fill="#3fb950"/>
+  <text x="812" y="53" class="font-sans" font-size="12" font-weight="600" fill="#e6edf3">Custom Firmware</text>
+
+  <!-- Main Chart Card -->
+  <rect x="24" y="70" width="912" height="370" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Column divider -->
+  <line x1="384" y1="82" x2="384" y2="428" stroke="#21262d" stroke-width="1.5"/>
+
+  <!-- Shared 6.67 px/ms scale across Rows 1-3: 48ms=320px, 32ms=213px, 12ms=80px, 6ms=40px, 3ms=20px -->
+  <!-- ROW 1 -->
+  <text x="40" y="103" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">Click delay after putting mouse down (1 kHz / BT)</text>
+  <text x="40" y="120" class="font-sans" font-size="11" fill="#8b949e">Anti-slam-click timer counted polling ticks, not ms</text>
+  <rect x="400" y="88" width="320" height="17" rx="4" fill="#f85149"/>
+  <text x="730" y="101" class="font-sans" font-size="12" font-weight="700" fill="#ff7b72">48 ms</text>
+  <rect x="400" y="111" width="40" height="17" rx="4" fill="#3fb950"/>
+  <text x="450" y="124" class="font-sans" font-size="12" font-weight="700" fill="#56d364">6 ms</text>
+
+  <line x1="40" y1="139" x2="920" y2="139" stroke="#21262d" stroke-width="1"/>
+
+  <!-- ROW 2 -->
+  <text x="40" y="163" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">Side &amp; middle button delay after lifting mouse</text>
+  <text x="40" y="180" class="font-sans" font-size="11" fill="#8b949e">Delay when pressing side or wheel buttons after lift</text>
+  <rect x="400" y="148" width="213" height="17" rx="4" fill="#f85149"/>
+  <text x="623" y="161" class="font-sans" font-size="12" font-weight="700" fill="#ff7b72">12-32 ms (up to 32 ms)</text>
+  <rect x="400" y="171" width="40" height="17" rx="4" fill="#3fb950"/>
+  <text x="450" y="184" class="font-sans" font-size="12" font-weight="700" fill="#56d364">6 ms</text>
+
+  <line x1="40" y1="199" x2="920" y2="199" stroke="#21262d" stroke-width="1"/>
+
+  <!-- ROW 3 (same 6.67 px/ms scale: 12ms=80px, 3ms=20px) -->
+  <text x="40" y="223" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">Minimum gap between rapid clicks (LMB / RMB)</text>
+  <text x="40" y="240" class="font-sans" font-size="11" fill="#8b949e">Cooldown after releasing a click (down to 1 ms in Gear Link)</text>
+  <rect x="400" y="208" width="80" height="17" rx="4" fill="#f85149"/>
+  <text x="490" y="221" class="font-sans" font-size="12" font-weight="700" fill="#ff7b72">12 ms</text>
+  <rect x="400" y="231" width="20" height="17" rx="4" fill="#3fb950"/>
+  <text x="430" y="244" class="font-sans" font-size="12" font-weight="700" fill="#56d364">3 ms default (down to 1 ms)</text>
+
+  <line x1="40" y1="259" x2="920" y2="259" stroke="#21262d" stroke-width="1"/>
+
+  <!-- ROW 4 -->
+  <text x="40" y="283" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">Bluetooth smoothness &amp; power</text>
+  <text x="40" y="300" class="font-sans" font-size="11" fill="#8b949e">Packet timing and idle CPU sleep</text>
+  <rect x="400" y="267" width="178" height="20" rx="5" fill="#3b1619" stroke="#f85149" stroke-width="1.2"/>
+  <text x="489" y="281" text-anchor="middle" class="font-sans" font-size="11" font-weight="700" fill="#ff7b72">125 Hz (drops frames)</text>
+  <text x="588" y="281" class="font-sans" font-size="11.5" fill="#8b949e">8 ms timing vs 7.5 ms radio, CPU stays awake</text>
+  <rect x="400" y="292" width="178" height="20" rx="5" fill="#132e1d" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="489" y="306" text-anchor="middle" class="font-sans" font-size="11" font-weight="700" fill="#56d364">133.3 Hz (synced 7.5 ms)</text>
+  <text x="588" y="306" class="font-sans" font-size="11.5" fill="#e6edf3">No frame skips, lower power, 15 ms Mac/iOS fallback</text>
+
+  <line x1="40" y1="319" x2="920" y2="319" stroke="#21262d" stroke-width="1"/>
+
+  <!-- ROW 5 -->
+  <text x="40" y="343" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">Wired mode after waking PC from sleep</text>
+  <text x="40" y="360" class="font-sans" font-size="11" fill="#8b949e">Sensor sleep bug on USB resume</text>
+  <rect x="400" y="327" width="178" height="20" rx="5" fill="#3b1619" stroke="#f85149" stroke-width="1.2"/>
+  <text x="489" y="341" text-anchor="middle" class="font-sans" font-size="11" font-weight="700" fill="#ff7b72">Turns sensor sleep ON</text>
+  <text x="588" y="341" class="font-sans" font-size="11.5" fill="#8b949e">First move lags until you replug USB</text>
+  <rect x="400" y="352" width="178" height="20" rx="5" fill="#132e1d" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="489" y="366" text-anchor="middle" class="font-sans" font-size="11" font-weight="700" fill="#56d364">Fixed (stays awake)</text>
+  <text x="588" y="366" class="font-sans" font-size="11.5" fill="#e6edf3">Instant tracking right after PC wakes</text>
+
+  <line x1="40" y1="379" x2="920" y2="379" stroke="#21262d" stroke-width="1"/>
+
+  <!-- ROW 6 (exact 4:1 ratio: 120 wakes/min = 240px, 30 wakes/min = 60px) -->
+  <text x="40" y="403" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">Standby radio wakeups while PC is off</text>
+  <text x="40" y="420" class="font-sans" font-size="11" fill="#8b949e">How often the mouse wakes to look for the dongle</text>
+  <rect x="400" y="388" width="240" height="17" rx="4" fill="#f85149"/>
+  <text x="650" y="401" class="font-sans" font-size="12" font-weight="700" fill="#ff7b72">120 wakes/min (every 0.5 s)</text>
+  <rect x="400" y="411" width="60" height="17" rx="4" fill="#3fb950"/>
+  <text x="470" y="424" class="font-sans" font-size="12" font-weight="700" fill="#56d364">30 wakes/min (every 2 s)</text>
+</svg>

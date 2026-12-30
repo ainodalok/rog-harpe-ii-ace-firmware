@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+  <defs>
+    <style>
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+    <marker id="dot-blue" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5">
+      <circle cx="4" cy="4" r="3" fill="#58a6ff"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="960" height="520" rx="12" fill="#0d1117"/>
+  <rect x="0.75" y="0.75" width="958.5" height="518.5" rx="12" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="font-sans" font-size="20" font-weight="700" fill="#e6edf3">Inside the ROG Harpe II Ace (nRF54H20 &amp; 2 MB Memory Map)</text>
+  <text x="28" y="55" class="font-sans" font-size="13" fill="#8b949e">Dual-core chip and peripherals on the left, 2 MB MRAM (internal storage) layout and recovery combo on the right</text>
+
+  <!-- LEFT COLUMN: nRF54H20 Dual-Core Chip -->
+  <rect x="24" y="72" width="468" height="222" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="40" y="95" class="font-sans" font-size="13.5" font-weight="700" fill="#79c0ff">Nordic nRF54H20 Dual-Core SoC</text>
+  <text x="476" y="95" text-anchor="end" class="font-mono" font-size="11" fill="#8b949e">Zephyr RTOS</text>
+
+  <!-- cpurad Active Core -->
+  <rect x="40" y="108" width="256" height="172" rx="8" fill="#111e2e" stroke="#58a6ff" stroke-width="1.4"/>
+  <text x="54" y="129" class="font-mono" font-size="13.5" font-weight="700" fill="#e6edf3">cpurad</text>
+  <rect x="122" y="114" width="160" height="20" rx="10" fill="#132b47" stroke="#58a6ff" stroke-width="1"/>
+  <text x="202" y="128" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#79c0ff">Cortex-M33 @ 256 MHz</text>
+
+  <text x="54" y="152" class="font-sans" font-size="11.5" font-weight="600" fill="#8b949e">Runs the entire mouse:</text>
+  <circle cx="60" cy="170" r="2.5" fill="#58a6ff"/>
+  <text x="70" y="174" class="font-sans" font-size="11.5" fill="#e6edf3">AimPoint Pro sensor &amp; DPI scaling</text>
+  <circle cx="60" cy="191" r="2.5" fill="#58a6ff"/>
+  <text x="70" y="195" class="font-sans" font-size="11.5" fill="#e6edf3">Optical switches, wheel &amp; buttons</text>
+  <circle cx="60" cy="212" r="2.5" fill="#58a6ff"/>
+  <text x="70" y="216" class="font-sans" font-size="11.5" fill="#e6edf3">Wired USB 8 kHz + DFU mode (1C6A)</text>
+  <circle cx="60" cy="233" r="2.5" fill="#58a6ff"/>
+  <text x="70" y="237" class="font-sans" font-size="11.5" fill="#e6edf3">2.4 GHz radio (4 Mbps, up to 8 kHz)</text>
+  <circle cx="60" cy="254" r="2.5" fill="#58a6ff"/>
+  <text x="70" y="258" class="font-sans" font-size="11.5" fill="#e6edf3">Bluetooth LE 5.x (3 paired devices)</text>
+
+  <!-- cpuapp Sleeping Core -->
+  <rect x="310" y="108" width="166" height="172" rx="8" fill="#14181f" stroke="#484f58" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="393" y="129" text-anchor="middle" class="font-mono" font-size="13.5" font-weight="700" fill="#8b949e">cpuapp</text>
+  <text x="393" y="147" text-anchor="middle" class="font-sans" font-size="11" fill="#8b949e">Cortex-M33 @ 320 MHz</text>
+  <line x1="326" y1="160" x2="460" y2="160" stroke="#30363d" stroke-width="1"/>
+  <text x="393" y="182" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="600" fill="#d29922">Sleeps after boot</text>
+  <rect x="324" y="194" width="138" height="26" rx="5" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="393" y="211" text-anchor="middle" class="font-mono" font-size="11" fill="#e6edf3">k_sleep(K_FOREVER)</text>
+  <text x="393" y="242" text-anchor="middle" class="font-sans" font-size="11" fill="#8b949e">Init PM/IPC, then idle</text>
+  <text x="393" y="259" text-anchor="middle" class="font-sans" font-size="11" fill="#8b949e">Runs no mouse code</text>
+
+  <!-- Clean Central Spine Bus from cpurad to all 4 Peripherals -->
+  <path d="M 168 280 L 168 308 L 258 308 L 258 457" fill="none" stroke="#58a6ff" stroke-width="1.8"/>
+  <line x1="258" y1="363" x2="246" y2="363" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#dot-blue)"/>
+  <line x1="258" y1="363" x2="270" y2="363" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#dot-blue)"/>
+  <line x1="258" y1="457" x2="246" y2="457" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#dot-blue)"/>
+  <line x1="258" y1="457" x2="270" y2="457" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#dot-blue)"/>
+
+  <!-- Peripheral Grid (2x2 with 28px center spine channel) -->
+  <!-- P1: Sensor -->
+  <rect x="24" y="324" width="220" height="78" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="38" y="346" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">AimPoint Pro Sensor</text>
+  <text x="38" y="366" class="font-sans" font-size="11" font-weight="600" fill="#79c0ff">SPI 8 MHz (Mode 3)</text>
+  <text x="38" y="385" class="font-sans" font-size="11" fill="#8b949e">Up to 42,000 DPI, 36x36 array</text>
+
+  <!-- P2: Optical Switches -->
+  <rect x="272" y="324" width="220" height="78" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="286" y="346" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">ROG Optical Switches</text>
+  <text x="286" y="366" class="font-sans" font-size="11" font-weight="600" fill="#79c0ff">IR optical LMB/RMB (13 us)</text>
+  <text x="286" y="385" class="font-sans" font-size="11" fill="#8b949e">Mechanical side, mid, DPI, pair</text>
+
+  <!-- P3: USB -->
+  <rect x="24" y="418" width="220" height="78" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="38" y="440" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">USB High-Speed (PID 1C69)</text>
+  <text x="38" y="460" class="font-sans" font-size="11" font-weight="600" fill="#79c0ff">480 Mbps wired + Gear Link</text>
+  <text x="38" y="479" class="font-sans" font-size="11" fill="#8b949e">Built-in DFU mode (PID 1C6A)</text>
+
+  <!-- P4: 2.4 GHz Radio -->
+  <rect x="272" y="418" width="220" height="78" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="286" y="440" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">2.4 GHz Radio (4 Mbps)</text>
+  <text x="286" y="460" class="font-sans" font-size="11" font-weight="600" fill="#79c0ff">8 kHz SpeedNova wireless</text>
+  <text x="286" y="479" class="font-sans" font-size="11" fill="#8b949e">Works with stock OMNI Receiver</text>
+
+  <!-- RIGHT COLUMN: 2 MB MRAM Map -->
+  <rect x="514" y="72" width="422" height="330" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="530" y="95" class="font-sans" font-size="13.5" font-weight="700" fill="#e6edf3">2 MB MRAM Memory Map</text>
+  <text x="920" y="95" text-anchor="end" class="font-mono" font-size="11" fill="#8b949e">0x0E000000 - 0x0E1FFFFF</text>
+
+  <!-- Partition 1: Boot / Security FW -->
+  <rect x="530" y="106" width="390" height="36" rx="6" fill="#21262d" stroke="#484f58" stroke-width="1.2"/>
+  <text x="540" y="128" class="font-mono" font-size="10.5" fill="#8b949e">0x0E000000</text>
+  <text x="626" y="128" class="font-sans" font-size="12" font-weight="600" fill="#c9d1d9">Boot / Security FW (SDFW)</text>
+  <rect x="844" y="114" width="66" height="20" rx="10" fill="#30363d"/>
+  <text x="877" y="128" text-anchor="middle" class="font-sans" font-size="10" font-weight="700" fill="#c9d1d9">LOCKED</text>
+
+  <!-- Partition 2: Radio Core -->
+  <rect x="530" y="147" width="390" height="36" rx="6" fill="#111e2e" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="540" y="169" class="font-mono" font-size="10.5" fill="#79c0ff">0x0E066000</text>
+  <text x="626" y="169" class="font-sans" font-size="12" font-weight="700" fill="#e6edf3">Radio Core Firmware (cpurad)</text>
+  <text x="908" y="169" text-anchor="end" class="font-mono" font-size="11.5" font-weight="700" fill="#79c0ff">444 KB</text>
+
+  <!-- Partition 3: App Core -->
+  <rect x="530" y="188" width="390" height="36" rx="6" fill="#181e26" stroke="#484f58" stroke-width="1.2"/>
+  <text x="540" y="210" class="font-mono" font-size="10.5" fill="#8b949e">0x0E0D5000</text>
+  <text x="626" y="210" class="font-sans" font-size="12" font-weight="600" fill="#e6edf3">App Core Firmware (cpuapp)</text>
+  <text x="908" y="210" text-anchor="end" class="font-mono" font-size="11.5" fill="#8b949e">164 KB</text>
+
+  <!-- Partition 4: Update Staging -->
+  <rect x="530" y="229" width="390" height="36" rx="6" fill="#132238" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="540" y="251" class="font-mono" font-size="10.5" fill="#79c0ff">0x0E100000</text>
+  <text x="626" y="251" class="font-sans" font-size="12" font-weight="600" fill="#e6edf3">Firmware Update Staging</text>
+  <text x="908" y="251" text-anchor="end" class="font-mono" font-size="11.5" fill="#79c0ff">628 KB</text>
+
+  <!-- Partition 5: Bluetooth Storage -->
+  <rect x="530" y="270" width="390" height="36" rx="6" fill="#111d16" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="540" y="292" class="font-mono" font-size="10.5" fill="#56d364">0x0E19D000</text>
+  <text x="626" y="292" class="font-sans" font-size="12" font-weight="700" fill="#e6edf3">Bluetooth Storage (3 Slots)</text>
+  <text x="908" y="292" text-anchor="end" class="font-mono" font-size="11.5" font-weight="700" fill="#56d364">8 KB</text>
+
+  <!-- Partition 6: Factory SN / HWID / 2.4G Pair -->
+  <rect x="530" y="311" width="390" height="36" rx="6" fill="#2b2111" stroke="#d29922" stroke-width="1.5"/>
+  <text x="540" y="333" class="font-mono" font-size="10.5" fill="#e3b341">0x0E19F000</text>
+  <text x="626" y="333" class="font-sans" font-size="11.5" font-weight="700" fill="#e6edf3">Factory SN / 2.4G Pair</text>
+  <rect x="814" y="319" width="98" height="20" rx="10" fill="#423012" stroke="#d29922" stroke-width="1"/>
+  <text x="863" y="333" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="#f0c351">NEVER TOUCHED</text>
+
+  <!-- Partition 7: User Profiles & Factory Cal -->
+  <rect x="530" y="352" width="390" height="36" rx="6" fill="#1b1f27" stroke="#6e7681" stroke-width="1.2"/>
+  <text x="540" y="374" class="font-mono" font-size="10.5" fill="#8b949e">0x0E1A3680</text>
+  <text x="626" y="374" class="font-sans" font-size="12" font-weight="600" fill="#e6edf3">User Profiles &amp; Factory Cal</text>
+  <text x="908" y="374" text-anchor="end" class="font-sans" font-size="11" fill="#8b949e">5 Profiles + Cal</text>
+
+  <!-- Highlighted Green Hardware Recovery Failsafe Box -->
+  <rect x="514" y="416" width="422" height="80" rx="10" fill="#112418" stroke="#3fb950" stroke-width="2"/>
+  <g transform="translate(532, 437)">
+    <path d="M 16 2 L 29 7 L 29 18 C 29 27 23 33 16 37 C 9 33 3 27 3 18 L 3 7 Z" fill="#1a3b26" stroke="#3fb950" stroke-width="2"/>
+    <path d="M 11 19 L 14.5 22.5 L 22 14.5" fill="none" stroke="#56d364" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="576" y="439" class="font-sans" font-size="13" font-weight="700" fill="#56d364">Hardware Recovery Failsafe (Custom FW)</text>
+  <text x="576" y="460" class="font-sans" font-size="12" font-weight="700" fill="#e6edf3">Hold Middle + DPI + Plug USB</text>
+  <text x="576" y="480" class="font-sans" font-size="11" fill="#8b949e">Boots straight to DFU (1C6A) before settings or BT load</text>
+</svg>

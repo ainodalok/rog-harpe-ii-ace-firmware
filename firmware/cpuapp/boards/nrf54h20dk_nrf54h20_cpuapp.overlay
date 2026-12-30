@@ -1,0 +1,42 @@
+/ {
+	/* Disable board peripherals not present in cpuapp.bin */
+};
+
+&uart136 {
+	status = "disabled";
+};
+&gpio0 {
+	status = "disabled";
+};
+&gpio6 {
+	status = "disabled";
+};
+&gpio9 {
+	status = "disabled";
+};
+&gpiote130 {
+	status = "disabled";
+};
+&usbhs {
+	status = "disabled";
+};
+&can120 {
+	status = "disabled";
+};
+&canpll {
+	status = "disabled";
+};
+&pwm130 {
+	status = "disabled";
+};
+&exmif {
+	status = "disabled";
+};
+&adc {
+	status = "disabled";
+};
+
+&cpuapp_slot0_partition {
+	/* Exact SUIT limit 0x29000 (164 KB, 0xD5000..0xFE000) — no overlap with dfu_partition */
+	reg = <0xd5000 DT_SIZE_K(164)>;
+};

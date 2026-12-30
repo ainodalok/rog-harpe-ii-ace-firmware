@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <style>
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8b949e"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="960" height="440" rx="12" fill="#0d1117"/>
+  <rect x="0.75" y="0.75" width="958.5" height="438.5" rx="12" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="font-sans" font-size="20" font-weight="700" fill="#e6edf3">USB Cable Behavior (2.4 GHz &amp; Bluetooth)</text>
+  <text x="28" y="55" class="font-sans" font-size="13" fill="#8b949e">Plug into a PC to play wired, or into a wall charger to stay wireless, without touching the bottom switch.</text>
+
+  <!-- TOP PANEL: 2.4 GHz + PLUG CABLE IN -->
+  <rect x="24" y="70" width="912" height="206" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Top Panel Header -->
+  <rect x="40" y="84" width="194" height="24" rx="12" fill="#132238" stroke="#58a6ff" stroke-width="1"/>
+  <text x="137" y="100" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#79c0ff">BOTTOM SWITCH ON 2.4 GHz</text>
+  <text x="248" y="100" class="font-sans" font-size="13" font-weight="600" fill="#e6edf3">Plug a USB Cable In: Checks for a PC for 1 Second</text>
+
+  <!-- Step 1: Plug Cable In -->
+  <rect x="40" y="138" width="164" height="96" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <g transform="translate(106, 149)">
+    <rect x="8" y="2" width="16" height="10" rx="1.5" fill="none" stroke="#58a6ff" stroke-width="1.8"/>
+    <rect x="5" y="12" width="22" height="13" rx="3" fill="#132238" stroke="#58a6ff" stroke-width="1.8"/>
+    <line x1="16" y1="25" x2="16" y2="32" stroke="#58a6ff" stroke-width="2"/>
+  </g>
+  <text x="122" y="198" text-anchor="middle" class="font-sans" font-size="12.5" font-weight="700" fill="#e6edf3">Plug Cable In</text>
+  <text x="122" y="216" text-anchor="middle" class="font-sans" font-size="11" fill="#8b949e">Switch stays on 2.4 GHz</text>
+
+  <!-- Arrow 1 -->
+  <line x1="206" y1="186" x2="240" y2="186" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <!-- Step 2: 1-Second USB Check -->
+  <rect x="246" y="138" width="160" height="96" rx="8" fill="#132238" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="326" y="168" text-anchor="middle" class="font-sans" font-size="12.5" font-weight="700" fill="#79c0ff">1-Second Check</text>
+  <text x="326" y="188" text-anchor="middle" class="font-sans" font-size="11" fill="#e6edf3">Checks if cable is</text>
+  <text x="326" y="204" text-anchor="middle" class="font-sans" font-size="11" fill="#e6edf3">connected to a PC</text>
+  <text x="326" y="222" text-anchor="middle" class="font-sans" font-size="10.5" fill="#8b949e">PC (data) vs power-only</text>
+
+  <!-- Branch Arrows -->
+  <path d="M 406 172 C 432 172, 432 150, 458 150" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 406 200 C 432 200, 432 228, 458 228" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Branch A: PC or Laptop -->
+  <rect x="464" y="116" width="456" height="68" rx="8" fill="#111d2b" stroke="#58a6ff" stroke-width="1.5"/>
+  <g transform="translate(480, 134)">
+    <rect x="2" y="2" width="28" height="20" rx="2.5" fill="#0d1117" stroke="#58a6ff" stroke-width="1.8"/>
+    <line x1="11" y1="26" x2="21" y2="26" stroke="#58a6ff" stroke-width="2" stroke-linecap="round"/>
+    <line x1="16" y1="22" x2="16" y2="26" stroke="#58a6ff" stroke-width="2"/>
+  </g>
+  <text x="524" y="138" class="font-sans" font-size="13" font-weight="700" fill="#79c0ff">PC or Laptop: Switches to Wired USB</text>
+  <text x="524" y="156" class="font-sans" font-size="11.5" fill="#e6edf3">Runs wired (up to 8 kHz) and charges automatically.</text>
+  <text x="524" y="173" class="font-sans" font-size="11.5" fill="#8b949e">Unplug to return to 2.4 GHz. No need to flip the bottom switch.</text>
+
+  <!-- Branch B: Wall Charger / Power Bank -->
+  <rect x="464" y="194" width="456" height="68" rx="8" fill="#111d16" stroke="#3fb950" stroke-width="1.5"/>
+  <g transform="translate(480, 212)">
+    <rect x="4" y="5" width="24" height="18" rx="4" fill="#0d1117" stroke="#3fb950" stroke-width="1.8"/>
+    <path d="M 17 8 L 12 15 L 16 15 L 15 20 L 20 13 L 16 13 Z" fill="#56d364"/>
+  </g>
+  <text x="524" y="216" class="font-sans" font-size="13" font-weight="700" fill="#56d364">Wall Charger or Power Bank: Stays 2.4 GHz Wireless</text>
+  <text x="524" y="234" class="font-sans" font-size="11.5" fill="#e6edf3">Ignores USB data and keeps playing over 2.4 GHz while charging.</text>
+  <text x="524" y="251" class="font-sans" font-size="11.5" fill="#8b949e">Unplugging the charger causes no reboot and no cursor drop.</text>
+
+  <!-- BOTTOM PANEL: BLUETOOTH + PLUG/UNPLUG CABLE -->
+  <rect x="24" y="290" width="912" height="130" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Bottom Panel Header -->
+  <rect x="40" y="304" width="208" height="24" rx="12" fill="#132238" stroke="#58a6ff" stroke-width="1"/>
+  <text x="144" y="320" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#79c0ff">BOTTOM SWITCH ON BLUETOOTH</text>
+  <text x="262" y="320" class="font-sans" font-size="13" font-weight="600" fill="#e6edf3">Plug or Unplug a USB Cable While Using Bluetooth</text>
+
+  <!-- Stock BLE Card -->
+  <rect x="40" y="338" width="428" height="68" rx="8" fill="#261316" stroke="#f85149" stroke-width="1.5"/>
+  <circle cx="68" cy="372" r="13" fill="#3b1619" stroke="#f85149" stroke-width="1.5"/>
+  <path d="M 63 367 L 73 377 M 73 367 L 63 377" stroke="#ff7b72" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="92" y="360" class="font-sans" font-size="12.5" font-weight="700" fill="#ff7b72">Stock Firmware: Reboots Every Time</text>
+  <text x="92" y="378" class="font-sans" font-size="11.5" fill="#e6edf3">Plugging or unplugging a cable restarts the mouse</text>
+  <text x="92" y="395" class="font-sans" font-size="11.5" fill="#8b949e">and drops your Bluetooth connection.</text>
+
+  <!-- Custom BLE Card -->
+  <rect x="492" y="338" width="428" height="68" rx="8" fill="#111d16" stroke="#3fb950" stroke-width="1.5"/>
+  <circle cx="520" cy="372" r="13" fill="#1f4d2e" stroke="#3fb950" stroke-width="1.5"/>
+  <path d="M 514 372 L 518.5 376.5 L 527 367.5" fill="none" stroke="#56d364" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="544" y="360" class="font-sans" font-size="12.5" font-weight="700" fill="#56d364">Custom Firmware: Charges Without Disconnecting</text>
+  <text x="544" y="378" class="font-sans" font-size="11.5" fill="#e6edf3">Charges over USB while staying connected to</text>
+  <text x="544" y="395" class="font-sans" font-size="11.5" fill="#8b949e">your PC, Quest, tablet, or TV with no reboot.</text>
+</svg>
