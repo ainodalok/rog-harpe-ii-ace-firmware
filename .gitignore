@@ -1,0 +1,19 @@
+# Local SDK & build artifacts
+ncs/
+build/
+out/
+
+# User hardware backups (contain serial numbers, MACs, and RF pairing keys)
+backups/
+factory_backup*.json
+
+# Compiled firmware binaries
+*.bin
+*.elf
+*.hex
+
+# Python environments & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/

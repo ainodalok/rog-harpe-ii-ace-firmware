@@ -1,0 +1,28 @@
+diff --git a/include/zephyr/arch/arm/mpu/arm_mpu_v8.h b/include/zephyr/arch/arm/mpu/arm_mpu_v8.h
+index 77deb64b..32e7ae20 100644
+--- a/include/zephyr/arch/arm/mpu/arm_mpu_v8.h
++++ b/include/zephyr/arch/arm/mpu/arm_mpu_v8.h
+@@ -258,8 +258,7 @@
+  */
+ #define REGION_RAM_ATTR(base, size) \
+ 	{\
+-		.rbar = IF_ENABLED(CONFIG_XIP, (NOT_EXEC |)) \
+-			P_RW_U_NA_Msk | NON_SHAREABLE_Msk, /* AP, XN, SH */ \
++		.rbar = P_RW_U_NA_Msk | NON_SHAREABLE_Msk, /* AP, XN, SH */ \
+ 		/* Cache-ability */ \
+ 		.mair_idx = MPU_MAIR_INDEX_SRAM, \
+ 		.r_limit = REGION_LIMIT_ADDR(base, size),  /* Region Limit */ \
+diff --git a/soc/nordic/common/nrf54hx_nrf92x_mpu_regions.c b/soc/nordic/common/nrf54hx_nrf92x_mpu_regions.c
+index b76fac86..548df260 100644
+--- a/soc/nordic/common/nrf54hx_nrf92x_mpu_regions.c
++++ b/soc/nordic/common/nrf54hx_nrf92x_mpu_regions.c
+@@ -27,6 +27,9 @@ static struct arm_mpu_region mpu_regions[] = {
+ 			 CONFIG_SRAM_BASE_ADDRESS,
+ 			 REGION_RAM_ATTR(CONFIG_SRAM_BASE_ADDRESS,
+ 				CONFIG_SRAM_SIZE * 1024)),
++	MPU_REGION_ENTRY("RAM21_SHARED",
++			 0x2f89b400,
++			 REGION_RAM_NOCACHE_ATTR(0x2f89b400, 0xc00)),
+ 
+ #if DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(usbhs))
+ 	MPU_REGION_ENTRY("USBHS_CORE", USBHS_BASE,

@@ -1,0 +1,48 @@
+{
+  "target": "ASUS ROG Harpe II Ace (P723) Firmware V08_00_17",
+  "mcu": "Nordic nRF54H20 (dual-core cpurad + cpuapp)",
+  "status": "FROZEN 100.0000% LITERAL 0-BYTE-DIFF REFERENCE",
+  "git_tag": "v08.00.17-zero-diff",
+  "official_firmware": {
+    "filename": "P723_MOUSE_V08_00_17.bin",
+    "size_bytes": 643072,
+    "sha256": "c9ba63e44b418e0806c2442c4cb83bcb34e77acbe14fbac30cb28dc74fbac3a8",
+    "sum32le": "0x6D492C03",
+    "suit_digests_passed": "19/19"
+  },
+  "rebuilt_cores": {
+    "cpurad": {
+      "source_dir": "baseline/v08_00_17/cpurad",
+      "build_script": "scripts/build.py --target baseline",
+      "size_bytes": 333652,
+      "sha256": "d57c49a66590aa7403b0ad09ed46a0a962516e868df14a164b764313278cbdda",
+      "elf_sections_exact": "38/38",
+      "functions_matched": "2774/2774",
+      "instructions_exact": "106423/106423"
+    },
+    "cpuapp": {
+      "source_dir": "baseline/v08_00_17/cpuapp",
+      "build_script": "scripts/build.py --target baseline",
+      "size_bytes": 37588,
+      "sha256": "47ad68b1a5736585e414a952fd8d5ba4e0b28bb7a2f74fff1d6283cb1ac189ba",
+      "functions_matched": "324/324"
+    }
+  },
+  "toolchain": {
+    "ncs_version": "v3.0.0-preview1",
+    "zephyr_sdk": "0.17.0 (arm-zephyr-eabi-gcc 12.2.0, GNU ld.bfd 2.38)",
+    "commits": {
+      "zephyr": "71b0e2cc8bc457201fab47553febbec8849109e1",
+      "nrf": "100d4fc3fa2ecb7197ff1af1877aee5571db1926",
+      "hal_nordic": "a1db06a2f6a1d069994d595cef563f58e44c4344",
+      "nrfxlib": "1a7ec72a03d475edfd3a174fbbf7982042586e70"
+    },
+    "local_sdk_patches": [
+      "patches/zephyr_nrf54h20_mpu.patch (applied to ncs/v3.0.0-preview1/zephyr)"
+    ]
+  },
+  "rebuild_commands": [
+    "python scripts/build.py --target baseline --clean --out out/P723_BASELINE_V08_00_17.bin",
+    "python scripts/suit_pack.py --cpurad build/baseline/cpurad/zephyr/zephyr.bin --cpuapp build/baseline/cpuapp/zephyr/zephyr.bin --out out/P723_BASELINE_V08_00_17.bin --verify-sha256 c9ba63e44b418e0806c2442c4cb83bcb34e77acbe14fbac30cb28dc74fbac3a8"
+  ]
+}

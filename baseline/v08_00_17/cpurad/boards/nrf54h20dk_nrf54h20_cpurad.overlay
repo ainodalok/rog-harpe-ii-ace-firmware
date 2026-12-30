@@ -1,0 +1,249 @@
+/*
+ * ASUS ROG Harpe II Ace (P723) — nrf54h20dk/nrf54h20/cpurad DeviceTree Overlay
+ * Aligned against orig_cpurad.bin (P723_MOUSE_V08_00_17.bin, MRAM base 0x0E066000)
+ */
+
+/delete-node/ &prng;
+
+/ {
+	chosen {
+		/delete-property/ zephyr,console;
+		/delete-property/ zephyr,shell-uart;
+		/delete-property/ zephyr,ieee802154;
+		zephyr,code-partition = &cpurad_slot0_partition;
+		zephyr,flash = &mram1x;
+		zephyr,sram = &cpurad_ram0;
+		zephyr,bt-hci = &bt_hci_sdc;
+		zephyr,entropy = &psa_rng;
+	};
+
+	psa_rng: psa-rng {
+		compatible = "zephyr,psa-crypto-rng";
+		status = "okay";
+	};
+
+	hid_dev_0: hid_dev_0 {
+		compatible = "zephyr,hid-device";
+		protocol-code = "none";
+		in-report-size = <64>;
+		out-report-size = <64>;
+		in-polling-period-us = <125>;
+		out-polling-period-us = <125>;
+	};
+
+	hid_dev_1: hid_dev_1 {
+		compatible = "zephyr,hid-device";
+		protocol-code = "mouse";
+		in-report-size = <64>;
+		in-polling-period-us = <125>;
+	};
+
+	hid_dev_2: hid_dev_2 {
+		compatible = "zephyr,hid-device";
+		protocol-code = "none";
+		in-report-size = <64>;
+		in-polling-period-us = <125>;
+	};
+
+	/* Ensure cpusys_vevif (mailbox@8c8000) receives dep_ord < cpusec_bellboard
+	 * and gpio0 < gpio2 < gpio1 (exact orig_cpurad.bin initlevel order). */
+	vevif_ord_hint: vevif-ord-hint {
+		compatible = "zephyr,ipc-icmsg";
+		status = "disabled";
+		mboxes = <&cpusys_vevif 0>;
+	};
+
+	gpio_ord_hint: gpio-ord-hint {
+		compatible = "gpio-keys";
+		status = "disabled";
+		hint0 {
+			gpios = <&gpio0 0 0>;
+		};
+		hint2 {
+			gpios = <&gpio2 0 0>;
+		};
+	};
+};
+
+/* Disable unused DK peripherals not in orig_cpurad.bin device table */
+&uart135 {
+	status = "disabled";
+};
+
+&uart136 {
+	status = "disabled";
+};
+
+&cpurad_ieee802154 {
+	status = "disabled";
+};
+
+/* Memory regions: both memory@c000 (DMA_RAM21) & memory@2fc13000 (DMA_RAM3x_RAD) */
+&ram21_region {
+	status = "okay";
+	nordic,access = <NRF_OWNER_ID_RADIOCORE NRF_PERM_RWS>;
+};
+
+&dma_fast_region {
+	status = "okay";
+};
+
+/* MRAM Partitions matching default_flash_map @ 0x0E0B36C4: fa_id = 6, 0, 1, 2 */
+&cpurad_rx_partitions {
+	status = "okay";
+	/delete-node/ partition@54000;
+
+	cpurad_slot0_partition: partition@66000 {
+		reg = <0x66000 0x6f000>;
+	};
+};
+
+&cpuapp_rw_partitions {
+	status = "okay";
+	nordic,access = <NRF_OWNER_ID_RADIOCORE NRF_PERM_RWS>;
+	/delete-node/ partition@100000;
+	/delete-node/ partition@1e3000;
+
+	dfu_partition: partition@100000 {
+		reg = <0x100000 0x9d000>;
+	};
+
+	storage_partition: partition@19d000 {
+		reg = <0x19d000 0x2000>;
+	};
+
+	user_nvram_partition: partition@19f000 {
+		reg = <0x19f000 0x46000>;
+	};
+};
+
+/* Pinctrl matching exact binary pin config words in orig_cpurad.bin */
+&pinctrl {
+	pwm133_default: pwm133_default {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 7)>,
+				<NRF_PSEL(PWM_OUT1, 1, 8)>,
+				<NRF_PSEL(PWM_OUT2, 1, 9)>;
+		};
+	};
+
+	pwm133_sleep: pwm133_sleep {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 7)>,
+				<NRF_PSEL(PWM_OUT1, 1, 8)>,
+				<NRF_PSEL(PWM_OUT2, 1, 9)>;
+			low-power-enable;
+		};
+	};
+
+	spi133_default: spi133_default {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 1)>,
+				<NRF_PSEL(SPIM_MISO, 2, 7)>,
+				<NRF_PSEL(SPIM_MOSI, 2, 8)>;
+		};
+	};
+
+	spi133_sleep: spi133_sleep {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 1)>,
+				<NRF_PSEL(SPIM_MISO, 2, 7)>,
+				<NRF_PSEL(SPIM_MOSI, 2, 8)>;
+			low-power-enable;
+		};
+	};
+};
+
+/* Enabled peripherals matching orig_cpurad.bin 26-entry struct device table */
+&gpio0 {
+	status = "okay";
+	/delete-property/ gpiote-instance;
+};
+
+&gpio1 {
+	status = "okay";
+	/delete-property/ gpiote-instance;
+};
+
+&gpio2 {
+	status = "okay";
+	/delete-property/ gpiote-instance;
+};
+
+&gpiote130 {
+	status = "okay";
+};
+
+&usbhs {
+	status = "okay";
+};
+
+&cpurad_bellboard {
+	interrupts = <96 2>;
+};
+
+&pwm133 {
+	status = "okay";
+	interrupts = <468 4>;
+	pinctrl-0 = <&pwm133_default>;
+	pinctrl-1 = <&pwm133_sleep>;
+	pinctrl-names = "default", "sleep";
+	memory-regions = <&cpurad_dma_region>;
+};
+
+&spi133 {
+	status = "okay";
+	interrupts = <438 3>;
+	max-frequency = <1000000>;
+	cs-gpios = <&gpio2 6 GPIO_ACTIVE_HIGH>;
+	pinctrl-0 = <&spi133_default>;
+	pinctrl-1 = <&spi133_sleep>;
+	pinctrl-names = "default", "sleep";
+	memory-regions = <&cpurad_dma_region>;
+};
+
+&temp_nrfs {
+	status = "okay";
+};
+
+&grtc {
+	interrupts = <109 2>, <109 2>, <110 2>;
+};
+
+/* Radio / Timer / WDT / ADC hardware nodes (driven via ESB/nrfx/MMIO) */
+&dppic020 {
+	source-channels = <0 1 2 3 4 5>;
+	sink-channels = <6 7 8 9 10 11>;
+};
+
+&egu020 {
+	status = "okay";
+};
+
+&timer020 {
+	status = "okay";
+};
+
+&timer021 {
+	status = "okay";
+};
+
+&timer022 {
+	status = "okay";
+};
+
+&timer131 {
+	status = "okay";
+};
+
+&timer132 {
+	status = "okay";
+};
+
+&wdt010 {
+	status = "okay";
+};
+
+&adc {
+	status = "okay";
+};
